@@ -137,10 +137,9 @@ Productores conectados hoy:
 - `PostController::votePost()` → `post_points` al autor del post
 - `PostController::voteComment()` → actualiza puntos, sin aviso (para no
   saturar: los votos a comentarios no generan notificación)
-- `comunidades/join` → `community_joined` (al dueño de la comunidad)
-- `comunidades/crear-tema` → `community_topic_created` (al dueño)
-- `comunidades/{tema}/follow` → `community_topic_followed` (al autor del tema)
-- `comunidades/{tema}/responder` → `community_topic_replied` (al autor y seguidores)
+- Las páginas instalables pueden emitir sus propios tipos (por ejemplo
+  `*_joined`, `*_created`, `*_replied`) por el mismo canal; el formateador en vivo
+  solo consume `type`, `text`, `url` e `icon`, sin conocer la página de origen.
 
 Los tipos `post_points`, `post_favorited`, `post_shared`, `user_followed` y
 `medal_*` están definidos en `Notification::getText()`, pero **no hay endpoints

@@ -68,15 +68,17 @@ Sistema unificado que sirve tanto para:
 | 61 | system_warning | Advertencia de cuenta |
 | 62 | system_rankup | Subiste de rango |
 | 63 | message_received | {user} te envió un mensaje privado |
-| 70 | community_joined | {user} se unió a tu comunidad «{community}» |
-| 71 | community_topic_created | {user} creó el tema «{topic}» en «{community}» |
+| 70 | community_joined | {user} se unió a tu grupo «{community}» |
+| 71 | community_topic_created | {user} creó el tema «{topic}» en «{grupo}» |
 | 72 | community_topic_replied | {user} respondió a tu tema «{topic}» (agrupable) |
 | 73 | community_topic_followed | {user} está siguiendo tu tema «{topic}» (agrupable) |
 
-Las notificaciones de la página **comunidades** usan la misma tabla
-`bb_notifications` con `target_type` `community` / `community_topic`; se suman a
-las existentes y se entregan por el mismo canal en vivo. Ver
-[14-pagina-comunidades](14-pagina-comunidades).
+Las notificaciones emitidas por páginas instalables usan la misma tabla
+`bb_notifications` con un `target_type` propio de la página; se suman a las
+existentes y se entregan por el mismo canal en vivo. El productor debe enviar
+`data.text` (o `data.message`) con el mensaje y `data.url` con una ruta interna;
+el core rechaza URLs absolutas, `//` y esquemas como `javascript:`. Ver
+[Crear una página](02-crear-pagina).
 
 ## Uso desde controllers
 
