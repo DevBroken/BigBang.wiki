@@ -72,7 +72,6 @@ arquitectura interna, las extensiones y los procedimientos de seguridad.
 |--------|-----------|
 | [Crear una página](02-crear-pagina) | Página instalable desde cero |
 | [Checklist nueva página](10-checklist-nueva-pagina) | Verificación rápida |
-| [Página Comunidades](14-pagina-comunidades) | Ejemplo completo de página |
 | [Auditoría de seguridad de extensiones](15-auditoria-seguridad-extensiones) | Escáner, V2–V4, sandbox |
 | [Ejemplo mod de prueba](16-ejemplo-mod-de-prueba) | Paquete legítimo vs. malicioso |
 

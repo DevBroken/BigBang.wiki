@@ -44,7 +44,7 @@ subirlo, tal como describes. Este documento te dice **exactamente qué buscar**.
 bin/console extension:scan ~/descargas/mi-extension.zip
 
 # Analizar una carpeta ya presente en el proyecto
-bin/console extension:scan extends/pages/comunidades
+bin/console extension:scan extends/pages/mi-pagina
 ```
 
 El analizador lista los **archivos que se ejecutarán** y detecta operaciones
@@ -471,8 +471,8 @@ la migración quedaban en la base de datos con sus datos para siempre.
   directorio de la extensión (`realpath`) y ejecuta el script en un scope aislado.
 - Convención: las migraciones de extensiones son scripts PHP sueltos con la
   facade `DB`, no clases `Migration`. Para revertirlas, el paquete incluye
-  `migration/down.php` con los `DROP TABLE`. La página **comunidades** ya trae
-  uno que borra sus 6 tablas (`community_*`, `communities`).
+  `migration/down.php` con los `DROP TABLE`. El paquete instalable de ejemplo
+  trae uno que borra sus siete tablas (`community_*`, `communities`).
 - La reversión es **opt-in**: los formularios de `/admin/pages`, `/admin/mods` y
   `/admin/plugins` tienen dos acciones separadas — «Desinstalar» conserva las
   tablas y «Desinstalar y borrar datos» (`drop_data=1`) ejecuta `down.php` tras

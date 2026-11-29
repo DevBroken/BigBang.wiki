@@ -169,26 +169,6 @@ El wizard valida el token CSRF en cada paso y fuerza `APP_ENV=production` en el
 `.env` generado (la plantilla `.env.example` sigue viniendo con `development`
 para trabajo local), de modo que `display_errors` no queda activo en producción.
 
-### Migración 024 en hosting sin SSH
-
-Si no podés ejecutar `bin/console migrate`, creá la tabla de seguidores de temas
-desde phpMyAdmin (reemplazá `bb_` por tu prefijo):
-
-```sql
-CREATE TABLE IF NOT EXISTS `bb_community_topic_follows` (
-  `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  `topic_id` BIGINT UNSIGNED NOT NULL,
-  `user_id` BIGINT UNSIGNED NOT NULL,
-  `created_at` INT UNSIGNED NOT NULL DEFAULT 0,
-  UNIQUE KEY `uk_topic_user` (`topic_id`, `user_id`),
-  INDEX `idx_ctf_user` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-```
-
-Sin esta tabla, las comunidades siguen funcionando pero «Seguir tema» no guarda
-ni notifica. Las migraciones 022 y 023 (login y reset) están en
-`database/migrations/` con el mismo patrón.
-
 Para mensajes están las migraciones 027 (`privacy_messages` en `member_config`)
 y 028 (`rate_limits`). Sin la 027 todos pueden escribir; sin la 028 no hay límite
 de envío, pero nada se rompe.
@@ -280,9 +260,9 @@ así que el panel no puede inyectar scripts.
 Los `Host` con caracteres inválidos no se reflejan: se cae a `APP_URL` y, si
 tampoco, a `localhost`. El layout público incluye el skip link `#main-content`.
 
-> No pongas en el sitemap rutas que no existen: `/categories` y `/comunidades`
-> están en el footer pero hoy no tienen controlador público, por eso se
-> excluyeron de la lista fija.
+> No pongas en el sitemap rutas que no existen: `/categories` y las rutas de
+> páginas instalables que no estén activas pueden aparecer en el menú sin tener
+> controlador público, por eso se excluyeron de la lista fija.
 
 ### `.htaccess` y assets del tema
 
@@ -542,7 +522,6 @@ Si la instalación automática no extrae archivos:
 - [ ] `.htaccess` activo (y accesible `/default/css/theme.css`)
 - [ ] Usuario administrador creado
 - [ ] Tabla `<prefijo>login_attempts` creada (migración 022)
-- [ ] Tabla `<prefijo>community_topic_follows` creada (migración 024, si usás comunidades)
 - [ ] Columna `lookup_hash` en `<prefijo>password_resets` (migración 023)
 - [ ] `SESSION_SECURE` comentada o derivada de HTTPS
 - [ ] `MAIL_*` configurado si se quiere usar el reset de contraseña

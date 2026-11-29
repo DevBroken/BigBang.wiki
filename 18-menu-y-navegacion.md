@@ -69,9 +69,9 @@ instalarse. Se declara en el `page.json`:
 
 ```json
 {
-    "name": "Comunidades",
+    "name": "Mi página",
     "menu_items": [
-        { "label": "Comunidades", "url": "/comunidades", "icon": "users" }
+        { "label": "Mi página", "url": "/mi-pagina", "icon": "users" }
     ]
 }
 ```

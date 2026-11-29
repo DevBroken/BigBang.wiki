@@ -64,7 +64,7 @@ Ver [Auditoría de seguridad de extensiones](15-auditoria-seguridad-extensiones)
 
 **Solución:** moverlos a `extends/pages/<slug>/assets/css/<slug>.css` y
 verificar el `.htaccess` raíz. El resolutor usa `currentPage`.
-Ver [CSS y assets](09-css-y-assets) y [Página Comunidades](14-pagina-comunidades).
+Ver [CSS y assets](09-css-y-assets) y [Crear una página](02-crear-pagina).
 
 ---
 
@@ -126,14 +126,6 @@ Ver [Instalación y despliegue](19-instalacion-y-despliegue).
 ---
 
 ## Pruebas y despliegue
-
-### Fallan `ExtensionDownMigrationTest` o `CommunityTemplateSecurityTest`
-
-**Causa:** la carpeta `extends/pages/comunidades/` está incompleta (faltan
-`migration/`, `route/` o `templates/`).
-
-**Solución:** restaurar la extensión completa desde el ZIP o desde Git. No borrar
-esos directorios al mover los CSS.
 
 ### `composer validate` dice que el lock está desactualizado
 

@@ -28,7 +28,6 @@
   * [Acciones del perfil](21-acciones-de-perfil)
   * [Fotos](24-fotos)
   * [Widgets y posiciones](17-widgets-y-posiciones)
-  * [Página Comunidades](14-pagina-comunidades)
 
 * **Extensiones**
   * [Crear una página](02-crear-pagina)

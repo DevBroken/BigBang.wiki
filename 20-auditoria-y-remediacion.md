@@ -15,7 +15,7 @@ La cadena más grave permitía a un **moderador** convertirse en **administrador
 
 El segundo frente crítico era el **sistema de extensiones**: el escáner presentado como barrera de seguridad solo bloqueaba hallazgos `CRITICAL`, no detectaba `eval(`/`system(`/`exec(`/`assert(` por un error de regex y omitía archivos mayores de 2 MB. Como instalar una extensión ejecuta código PHP, cualquier moderador podía lograr RCE.
 
-También se corrigió el bypass de 2FA por cookie remember-me, la ausencia de límite de intentos de login, un XSS almacenado en comunidades, un IDOR en notificaciones, la API rota que filtraba mensajes internos y la exposición pública de archivos de código y metadatos.
+También se corrigió el bypass de 2FA por cookie remember-me, la ausencia de límite de intentos de login, un XSS almacenado en plantillas de una página instalable, un IDOR en notificaciones, la API rota que filtraba mensajes internos y la exposición pública de archivos de código y metadatos.
 
 ---
 
@@ -27,7 +27,7 @@ También se corrigió el bypass de 2FA por cookie remember-me, la ausencia de l�
 | BB-02 | RCE por evasión del escáner de extensiones | CWE-693, CWE-94 | Alta |  Reparado |
 | BB-03 | Bypass de 2FA mediante token remember-me | CWE-287 | Alta |  Reparado |
 | BB-04 | Sin rate limiting / lockout en login y 2FA | CWE-307 | Alta |  Reparado |
-| BB-05 | XSS almacenado en temas/respuestas de comunidades | CWE-79 | Alta |  Reparado |
+| BB-05 | XSS almacenado en temas/respuestas de una página instalable | CWE-79 | Alta |  Reparado |
 | BB-06 | CSRF ausente en activación/verificación 2FA y logout | CWE-352 | Media |  Reparado |
 | BB-07 | IDOR en notificaciones | CWE-639 | Media |  Reparado |
 | BB-08 | Password reset no enlazado al usuario e inoperante | CWE-640 | Media |  Reparado |
@@ -75,7 +75,7 @@ También se corrigió el bypass de 2FA por cookie remember-me, la ausencia de l�
 
 ### Plantillas, API y servidor web (BB-05, BB-09, BB-10, BB-11, BB-18)
 
-- Los cuerpos de comunidades se escapan con `escape:'html'|nl2br nofilter`.
+- Los cuerpos de las plantillas de páginas instalables se escapan con `escape:'html'|nl2br nofilter`.
 - `.htaccess`: bloqueos reordenados antes de la regla de archivos existentes, más `<FilesMatch>` por nombre de archivo. `extends/` y `storage/` se excluyeron del bloqueo del rewrite porque son destinos de rewrites de assets/uploads (su bloqueo rompía el diseño); siguen protegidos por `extends/.htaccess` y la configuración del hosting.
 - El handler global ya no muestra mensajes internos al visitante.
 - API: `isLoggedIn()`, `$request->param('id')`, CSRF y códigos HTTP correctos.

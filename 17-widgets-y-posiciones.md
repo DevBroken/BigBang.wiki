@@ -22,7 +22,7 @@ Ambos se mezclan en **una sola lista ordenada por zona**.
 | `home.sidebar` | Columna lateral del home (zona histórica) |
 | `posts.sidebar` | Columna lateral de `/posts` y de cada post |
 | `perfil.sidebar` | Columna lateral de `/perfil/{username}` y de sus posts |
-| `page.<slug>.sidebar` | Columna lateral de una página instalada (p. ej. `page.comunidades.sidebar`) |
+| `page.<slug>.sidebar` | Columna lateral de una página instalada (p. ej. `page.mi-pagina.sidebar`) |
 
 Las zonas de página se descubren automáticamente: por cada página instalada y
 activa en `extends/pages/` aparece una zona nueva en `/admin/mods/widgets`.
@@ -53,7 +53,7 @@ Se guarda **un orden y una lista de widgets activos por zona**:
 | otras zonas | `widgets` / `order_<zona>` | `widgets` / `enabled_<zona>` |
 
 `<zona>` se normaliza a guiones bajos: `posts.sidebar` → `posts_sidebar`,
-`page.comunidades.sidebar` → `page_comunidades_sidebar`.
+`page.mi-pagina.sidebar` → `page_mi_pagina_sidebar`.
 
 Ejemplo de orden (tipo `json`):
 
@@ -97,8 +97,8 @@ Para declarar widgets exclusivos de una zona se usa `widget_zones`:
     "posts.sidebar": [
         { "key": "posts_news", "label": "Novedades", "template": "home/widget_top_posts.tpl", "priority": 10 }
     ],
-    "page.comunidades.sidebar": [
-        { "key": "comunidades_info", "label": "Info", "template": "home/widget_comments.tpl" }
+    "page.mi-pagina.sidebar": [
+        { "key": "pagina_info", "label": "Info", "template": "home/widget_comments.tpl" }
     ]
 }
 ```
@@ -135,7 +135,7 @@ declarar varios hooks, uno por zona:
 El hook `home.sidebar` sigue siendo **global**: hace que el widget esté
 disponible en todas las zonas (se activa desde el panel). Los hooks con el
 nombre exacto de una zona (`posts.sidebar`, `perfil.sidebar`,
-`page.comunidades.sidebar`, ...) son específicos de esa zona.
+`page.mi-pagina.sidebar`, ...) son específicos de esa zona.
 
 El callback recibe un array con la zona (`['zone' => 'posts.sidebar']`), por lo
 que un mismo método puede adaptar su HTML según dónde se renderiza.
@@ -257,7 +257,7 @@ mods activos dibujan su widget.
 ```bash
 bin/console widget:order                                   # ver el orden del home
 bin/console widget:order --zone=posts.sidebar              # ver el orden de Posts
-bin/console widget:order --zone=page.comunidades.sidebar   # ver el orden de Comunidades
+bin/console widget:order --zone=page.mi-pagina.sidebar   # ver el orden de una página
 bin/console widget:order move mod_weather-widget up --zone=posts.sidebar
 ```
 
@@ -326,14 +326,14 @@ Así cada widget se puede colocar donde haga falta.
 {/if}
 ```
 
-Se incluye en home, posts, perfil y en las plantillas de la página
-Comunidades. Cada ruta/controlador pasa `sidebar_widgets` con la lista ordenada
+Se incluye en home, posts, perfil y en las plantillas de las páginas
+instalables. Cada ruta/controlador pasa `sidebar_widgets` con la lista ordenada
 de **su** zona:
 
 - `routes/home/index.php` → `WidgetRegistry::HOME_ZONE`
 - `PostController` → `WidgetRegistry::POSTS_ZONE`
 - `ProfileController` → `WidgetRegistry::PROFILE_ZONE`
-- `extends/pages/comunidades/route/index.php` → `WidgetRegistry::pageZone('comunidades')`
+- `extends/pages/<slug>/route/index.php` → `WidgetRegistry::pageZone('<slug>')`
 
 Para añadir widgets a otra página instalada basta con pedir
 `getOrderedWidgets(WidgetRegistry::pageZone('slug-de-la-pagina'))` y

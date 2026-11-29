@@ -128,7 +128,7 @@ Corrección aplicada en `app/Support/ExtensionScanner.php`:
 Y se añadió un detector adicional de escrituras sobre la tabla de usuarios
 (severidad `MEDIUM`), que avisa incluso cuando la manipulación no es de roles.
 
-**Verificación de falsos positivos:** `demo-widget`, `comunidades`, `contacto`,
+**Verificación de falsos positivos:** `demo-widget`, `mi-pagina`, `contacto`,
 `boletin`, `demo-plugin` y el `weather-widget` legítimo siguen limpios.
 
 ---
