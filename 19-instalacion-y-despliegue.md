@@ -165,6 +165,19 @@ storage/.installed
 
 Ese archivo marca que la instalación ya fue completada.
 
+### Token opcional de instalación
+
+Si ejecutás `bin/setup`, el comando crea
+`storage/backups/install.token` con un valor aleatorio de un solo uso y lo
+imprime en consola. Mientras ese archivo exista, el paso **Bienvenida** del
+asistente pedirá el token, de modo que un visitante que llegue primero a
+`/install` no pueda ocupar la instalación.
+
+El token se guarda en una carpeta protegida por `.htaccess` y se consume cuando
+se completa el asistente. Si no ejecutás `bin/setup` (por ejemplo en un hosting
+sin SSH), el archivo no existe y el instalador funciona como siempre: **el token
+es opcional a propósito** para no romper la instalación web.
+
 El wizard valida el token CSRF en cada paso y fuerza `APP_ENV=production` en el
 `.env` generado (la plantilla `.env.example` sigue viniendo con `development`
 para trabajo local), de modo que `display_errors` no queda activo en producción.
@@ -270,7 +283,9 @@ Los bloqueos de directorios del `.htaccess` raíz van **antes** de la regla que
 permite archivos existentes. Por ese motivo `extends/` y `storage/` no se
 incluyen en esa lista: son destinos de rewrites internas de assets y uploads, y
 bloquearlos provocaba que el sitio cargara sin CSS/JS. Su protección depende de
-`extends/.htaccess` y de la configuración del hosting.
+`extends/.htaccess` y de los `.htaccess` dentro de `storage/logs`,
+`storage/backups`, `storage/sessions`, `storage/cache` y `storage/downloads`
+(`Require all denied`). `storage/uploads/` queda público para avatares y fotos.
 
 ### Nginx en vez de Apache
 
@@ -322,6 +337,8 @@ server {
         return 403;
     }
 
+    # storage/ entero está prohibido más arriba. El rewrite de /uploads/ usa
+    # `break`, así que no vuelve a evaluar ese bloqueo y las imágenes se sirven.
     # Uploads: /uploads/... -> storage/uploads/...
     location ^~ /uploads/ {
         location ~ \.php$ { return 403; }   # nunca ejecutar PHP subido
